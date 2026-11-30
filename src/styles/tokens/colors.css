@@ -1,0 +1,40 @@
+:root{ 
+/* ---- Neutros: cores básicas da interface: fundo, superfície e texto ------------------------------ */
+--background: #f2e5d5;        /* Fundo geral da página */
+--surface: #f3dfc8;           /* Fundo de elementos como cards e seções */
+--surface-raised: #f8f1e7;    /* Fundo de elementos que precisam se destacar */
+--on-surface: #261307;        /* Cor principal usada sobre os fundos */
+--on-surface-muted: #8c5b3f;  /* Cor para textos menos importantes */
+--outline: #592a0f;           /* Cor usada em bordas e contornos */
+/* ---- Cores da marca: identidade visual do projeto ------------------------------ */
+--primary: #592a0f;           /* Cor principal da identidade visual */
+--primary-pressed: #3f1b06ff; /* Versão mais escura ao clicar em um elemento */
+--on-primary: var(--on-surface); /* Cor do conteúdo colocado sobre a cor principal */
+--secondary: #bfa58e;         /* Cor complementar à cor principal */
+--secondary-pressed: #a7876b;         /* Cor complementar para hover */
+--on-secondary: var(--on-surface); /* Cor do conteúdo sobre a cor secundária */
+--accent: #8C5B3F;            /* Cor usada para chamar atenção em detalhes */
+--on-accent: #261307;         /* Cor do texto ou ícone sobre o destaque */
+--success: #5B7B5A;           /* Indica ações ou informações bem-sucedidas */
+--on-success: var(--on-surface); /* Cor do conteúdo sobre o sucesso */
+--warning: #C77D3D;            /* Indica avisos ou situações que exigem atenção */
+--on-warning: var(--on-surface); /* Cor do conteúdo sobre o aviso */
+--danger: #A8453B;             /* Indica erros, problemas ou ações perigosas */
+--on-danger: var(--on-surface); /* Cor do conteúdo sobre o perigo */
+/* ---- Tokens semânticos: nomes que indicam onde cada cor deve ser usada ------------------------------ */
+--text-heading: var(--on-surface); /* Cor dos títulos e cabeçalhos */
+--text-body: var(--on-surface);    /* Cor do texto normal da página */
+--text-muted: var(--on-surface-muted); /* Cor para informações secundárias */
+--text-inverse: var(--surface-raised); /* Cor para textos em fundos escuros */
+--text-link: var(--primary-pressed); /* Cor normal dos links */
+--text-link-hover: var(--primary);   /* Cor dos links quando o mouse passa por cima */
+--surface-page: var(--background); /* Define o fundo principal da página */
+--surface-card: var(--surface);    /* Define o fundo dos cards */
+--surface-sunken: var(--background); /* Fundo para áreas visualmente recuadas */
+--border-subtle: var(--outline);   /* Bordas mais discretas */
+--border-default: var(--outline);  /* Bordas padrão dos elementos */
+--accent-primary: var(--primary);  /* Define o destaque principal */
+--accent-primary-hover: var(--primary-pressed); /* Destaque quando o mouse passa por cima */
+--accent-secondary: var(--secondary); /* Define um destaque secundário */
+--focus-ring: var(--primary);      /* Cor do contorno ao selecionar um elemento */
+}

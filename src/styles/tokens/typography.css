@@ -1,0 +1,28 @@
+@import "@fontsource-variable/fraunces"; 
+@import "@fontsource-variable/fraunces/wght.css";  /*Specify axis*/
+@import "@fontsource-variable/fraunces/wght-italic.css";
+
+@import "@fontsource/work-sans";
+@import "@fontsource/work-sans/400.css";
+@import "@fontsource/work-sans/400-italic.css";
+
+:root{
+    --font-display: 'Fraunces Variable', ui-rounded, system-ui, sans-serif;
+    --font-body: 'Work sans', ui-sans-serif, system-ui, sans-serif;
+
+    --text-xs: 0.75rem; /* 12px */
+    --text-sm: 0.875rem; /* 1 rem = 16px */
+    --text-base: 1rem; /* 18px */
+    --text-md: 1.125rem; /* 22px */
+    --text-lg: 1.375rem; /*22px */
+    --text-xl: 1.75rem; /* 28px */
+    --text-2xl: 2.25rem; /* 38px */
+    --text-3xl: 3rem; /* 48px */
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.65;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+}
