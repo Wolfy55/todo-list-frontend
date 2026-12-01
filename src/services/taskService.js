@@ -1,97 +1,69 @@
-﻿import {delay, generateId, readCollection, writeCollection} from './mockStorage'
+﻿
+import { requisicao, requisicaoPaginada } from './httpClient'
 
-const COLLECTION = 'tasks'
-const tasksFixture = [
-    {
-        id: 'task-1',
-        userId: 'user-1',
-        title: "Revisar proposta do cliente",
-        status: 'pending',
-        priority: 'urgent',
-        term: '2026-01-05',
-        createdIn: '2026-01-01T10:00:00.000Z',
-        updatedIn: '2026-01-01T10:00:00.000Z',
-        completedIn: null,
-    },
-    {
-        id: 'task-2',
-        userId: 'user-1',
-        title: "Organizar planilha de gastos",
-        status: 'pending',
-        priority: 'medium',
-        term: '2026-01-20',
-        createdIn: '2026-01-02T09:00:00.000Z',
-        updatedIn: '2026-01-02T09:00:00.000Z',
-        completedIn: null,
-    },
-]
+const LIMITE_MAXIMO = 200
 
-function getAll(){
-    return readCollection(COLLECTION, tasksFixture)
+const ORDENACAO = {
+    recente: { orderBy: 'createdAt', order: 'desc' },
+    prazo: { orderBy: 'deadline', order: 'asc' },
+    prioridade: { orderBy: 'priority', order: 'asc' },
 }
 
-async function listByUser(userId){
-    await delay(300)
-    return getAll().filter((task) => task.userId === userId)
+function semFiltro(valor) {
+    return valor === 'all' || valor === 'todas' ? undefined : valor
 }
 
-async function create(datas){
-    await delay(400)
-    const now = new Date().toISOString()
-    const newTask = {
-        ...datas,
-        id: generateId('task'),
-        status: 'pending',
-        createdIn: now,
-        updatedIn: now,
-        completedIn: null,
-    }
-    writeCollection(COLLECTION, [newTask, ...getAll()])
-    return newTask
+async function listar({
+    busca,
+    status,
+    prioridade,
+    ordenarPor = 'recente',
+    limite = LIMITE_MAXIMO
+} = {}) {
+    return requisicaoPaginada('/tasks', {
+        consulta: {
+            search: busca,
+            status: semFiltro(status),
+            priority: semFiltro(prioridade),
+            ...ORDENACAO[ordenarPor],
+            limit: Math.min(limite, LIMITE_MAXIMO),
+        },
+    })
 }
 
-async function update(id, partialDatas){
-    await delay(300)
-    const tasks = getAll()
-    const index = tasks.findIndex((task) => task.id === id)
-    
-    if(index === -1){
-        throw new Error("Tarefa nÃ£o encontrada.")
-    }
-
-    const current = tasks[index]
-    const willConclude = partialDatas.status === 'completed' && current.status !== 'completed'
-    const willReopen = partialDatas.status === 'pending' && current.status === 'completed'
-    const updated = {
-        ...current,
-        ...partialDatas,
-        updatedIn: new Date().toISOString(),
-        completedIn: willConclude
-        ? new Date().toISOString()
-        : willReopen
-            ? null
-            : current.completedIn,
-    }
-    const upcomings = [...tasks]
-    upcomings[index] = updated
-    writeCollection(COLLECTION, upcomings)
-    return updated
+async function criar({ titulo, prioridade, prazo }) {
+    return requisicao('/tasks', {
+        metodo: 'POST',
+        corpo: { titulo, prioridade, prazo }
+    })
 }
 
-async function remove(id){
-    await delay(300)
-    const tasks = getAll()
-    writeCollection(
-        COLLECTION,
-        tasks.filter((task) => task.id !== id),
-    )
+async function atualizar(id, dadosParciais) {
+    return requisicao(`/tasks/${id}`, {
+        metodo: 'PATCH',
+        corpo: dadosParciais
+    })
+}
+
+async function remover(id) {
+    await requisicao(`/tasks/${id}`, { metodo: 'DELETE' })
+}
+
+async function resumo() {
+    return requisicao('/tasks/resumo')
+}
+
+async function analytics(dias = 7) {
+    return requisicao('/tasks/analytics', { consulta: { dias } })
 }
 
 const taskService = {
-    listByUser,
-    create,
-    update,
-    remove,
+    listar,
+    criar,
+    atualizar,
+    remover,
+    resumo,
+    analytics,
 }
 
-export {taskService}
+export { taskService }
