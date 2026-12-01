@@ -1,6 +1,6 @@
 ﻿import { BarChart3, CheckSquare, Home, LogOut } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import styles from '../styles/components/Sidebar.module.css'
 
 const ITEMS = [

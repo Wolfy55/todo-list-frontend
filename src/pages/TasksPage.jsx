@@ -23,7 +23,7 @@ function TasksPage() {
       </div>
 
       <Card className={styles.card}>
-        <TaskForm uponSave={reload} />
+        <TaskForm onSave={reload} />
       </Card>
 
       <Card className={styles.card}>

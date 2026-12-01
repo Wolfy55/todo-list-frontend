@@ -5,7 +5,7 @@ import { EmptyState } from '../components/EmptyState';
 import { PageStateBoundary } from '../components/PageStateBoundary';
 import { PriorityBadge } from '../components/PriorityBadge';
 import { StatCard } from '../components/StatCard';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useTasks } from '../hooks/useTasks';
 import { isLate, formatTerm } from '../utils/task';
 import styles from '../styles/pages/DashboardPage.module.css'

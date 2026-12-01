@@ -7,7 +7,7 @@ import { Card } from './Card';
 import { Input } from './Input';
 import { TermsOfUseModal } from './TermsOfUseModal';
 import styles from '../styles/components/RegisterForm.module.css';
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { z } from 'zod'
 
 const scheme = z
@@ -37,15 +37,21 @@ function RegisterForm(){
         formState: { errors, isSubmitting },
     } = useForm({resolver: zodResolver(scheme), defaultValues: {acceptTerms: false} })
 
-    async function uponSubmission(datas){
-        setRegisterError(null)
-        try{
-            await registerUser({ name: datas.name, email: datas.email, password: datas.password })
-            navigate('/dashboard')
-        } catch (error) {
-            setRegisterError(error.message)
-        }
+async function uponSubmission(datas) {
+    setRegisterError(null)
+
+    try {
+        await registerUser({
+            nome: datas.name,
+            email: datas.email,
+            senha: datas.password
+        })
+
+        navigate('/dashboard')
+    } catch (error) {
+        setRegisterError(error.message)
     }
+}
 
     return(
         <Card className={styles.card}>

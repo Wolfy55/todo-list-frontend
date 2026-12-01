@@ -6,7 +6,7 @@ import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
 import styles from '../styles/components/LoginForm.module.css'
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from '../context/useAuth'
 import { z } from 'zod'
 
 const scheme = z.object({

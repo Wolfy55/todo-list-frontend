@@ -1,58 +1,71 @@
-import { createContext, useContext, useEffect, useState } from "react"
-import { userService } from "../services/userService"
-import { readPersistedUserId, persistUserId } from "./AuthStorage"
 
-const AuthContext = createContext(null)
-function AuthProvider({children}){
-const [user, setUser] = useState(null)
-const [loading, setLoading] = useState(true)
-useEffect(() => {
-let cancel = false
-async function toHydrate(){
-const persistedUserId = readPersistedUserId()
+import { useEffect, useState } from 'react'
+import { registrarAoSessaoInvalida } from '../services/httpClient'
+import { usuarioService } from '../services/userService'
+import { lerToken, persistirToken } from './authStorage'
+import { AuthContext } from './authContext'
 
-        if(!persistedUserId){
-            return
+function AuthProvider({ children }) {
+    const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        let cancel = false
+
+        registrarAoSessaoInvalida(() => {
+            persistirToken(null)
+            setUser(null)
+        })
+
+        async function hydrate() {
+            if (!lerToken()) return
+
+            try {
+                const account = await usuarioService.buscarContaAtual()
+
+                if (!cancel) {
+                    setUser(account)
+                }
+            } catch {
+                persistirToken(null)
+            }
         }
 
-        const finded = await userService.lookById(persistedUserId)
+        hydrate().finally(() => {
+            if (!cancel) setLoading(false)
+        })
 
-        if(cancel){
-            return
+        return () => {
+            cancel = true
         }
-        if(finded){
-            setUser(finded)
-        }
-        else{
-            persistUserId(null)
-        }
-    }
-    toHydrate().finally(() => !cancel && setLoading(false))
-    return() => {
-        cancel = true
-    }
     }, [])
-    async function login(email, password){
-        const finded = await userService.verifyCredentials(email, password)
 
-        if(!finded){
+function openSession(session) {
+    persistirToken(session.accessToken)
+    setUser(session.user)
+    return session.user
+}
+
+    async function login(email, password) {
+        const session = await usuarioService.verificarCredenciais(email, password)
+
+        if (!session) {
             return null
         }
-        setUser(finded)
-        persistUserId(finded.id)
-        return finded
+
+        return openSession(session)
     }
 
-    function logout(){
+    function logout() {
         setUser(null)
-        persistUserId(null)
+        persistirToken(null)
     }
-    async function register(datas){
-        const newUser = await userService.create(datas)
-        setUser(newUser)
-        persistUserId(newUser.id)
-        return newUser
+
+    async function register(data) {
+        await usuarioService.criar(data)
+        return login(data.email, data.senha)
     }
+
     const value = {
         user,
         authenticated: !!user,
@@ -61,16 +74,12 @@ const persistedUserId = readPersistedUserId()
         logout,
         register
     }
-    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 
-    }
-    function useAuth(){
-    const context = useContext(AuthContext)
-
-    if(!context){
-        throw new Error("useAuth precisa ser usado dentro de um AuthProvider.")
-    }
-    return context
+    return (
+        <AuthContext.Provider value={value}>
+            {children}
+        </AuthContext.Provider>
+    )
 }
 
-export { AuthProvider, useAuth }
+export { AuthProvider }
