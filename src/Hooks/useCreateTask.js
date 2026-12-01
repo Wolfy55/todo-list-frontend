@@ -1,9 +1,7 @@
 import { useState } from "react";
-import { useAuth } from "../context/useAuth";
 import { taskService } from "../services/taskService";
 
 function useCreateTask(uponCompletion){
-    const {user} = useAuth()
     const [sending, setSending] = useState(false)
     const [error, setError] = useState(null)
 
@@ -11,7 +9,7 @@ function useCreateTask(uponCompletion){
         setSending(true)
         setError(null)
         try{
-            const newest = await taskService.create({...datas, userId: user.id})
+            const newest = await taskService.create(datas)
             uponCompletion?.(newest)
             return newest
         } catch (e) {
