@@ -31,10 +31,14 @@ async function listar({
     })
 }
 
-async function criar({ titulo, prioridade, prazo }) {
+async function criar({ title, priority, term }) {
     return requisicao('/tasks', {
         metodo: 'POST',
-        corpo: { titulo, prioridade, prazo }
+        corpo: {
+            title,
+            priority,
+            deadline: term || null
+        }
     })
 }
 
@@ -60,10 +64,13 @@ async function analytics(dias = 7) {
 const taskService = {
     listar,
     criar,
+    create: criar,
     atualizar,
+    update: atualizar,
     remover,
+    remove: remover,
     resumo,
-    analytics,
+    analytics
 }
 
 export { taskService }
