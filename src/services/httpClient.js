@@ -1,4 +1,4 @@
-import { lerToken } from '../context/authStorage'
+import { lerToken } from '../context/AuthStorage'
 const URL_DA_API = import.meta.env.VITE_API_URL
 let aoSessaoInvalida = () => {}
 function registrarAoSessaoInvalida(funcao) {
