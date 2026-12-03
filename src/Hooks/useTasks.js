@@ -1,29 +1,34 @@
-
 import { useCallback } from 'react'
 import { taskService } from '../services/taskService'
 import { useAsync } from './useAsync'
 
 function useTasks(filtros = {}) {
     const {
-        busca = '',
-        status = 'todas',
-        prioridade = 'todas',
-        ordenarPor = 'recente',
-        limite
+        search = '',
+        status = 'all',
+        priority = 'all',
+        sortBy = 'recent',
+        limit
     } = filtros
 
-    const termo = busca.trim()
+    const termo = search.trim()
     const buscaEfetiva = termo.length >= 3 ? termo : ''
+
+    const ordenarPor = {
+        recent: 'recente',
+        term: 'prazo',
+        priority: 'prioridade'
+    }[sortBy] ?? 'recente'
 
     const buscar = useCallback(
         () => taskService.listar({
             busca: buscaEfetiva,
             status,
-            prioridade,
+            prioridade: priority,
             ordenarPor,
-            limite
+            limite: limit
         }),
-        [buscaEfetiva, status, prioridade, ordenarPor, limite]
+        [buscaEfetiva, status, priority, ordenarPor, limit]
     )
 
     const { datas, ...estado } = useAsync(buscar)

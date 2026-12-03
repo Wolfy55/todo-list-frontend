@@ -9,6 +9,7 @@ import { NotFoundPage } from "../pages/NotFoundPage";
 import { PasswordRecoveryPage } from "../pages/PasswordRecoveryPage";
 import { RequireAuth } from "./guards/RequireAuth";
 import { AuthenticatedLayout } from "../components/AuthenticatedLayout";
+import { ResetPasswordForm } from "../components/ResetPasswordForm";
 
 /**seção de rotas privadas */
 import { DashboardPage } from "../pages/DashboardPage";
@@ -27,6 +28,7 @@ const routeConfig = [
         {path: '/login', element: <LoginPage/>},
         {path: '/register', element: <RegisterPage/>},
         {path: '/password-recovery', element: <PasswordRecoveryPage/>},
+        {path: '/reset-password', element: <ResetPasswordForm/>},
         {path: '/about', element: <About/>},
         {path: '*', element: <NotFoundPage/>},
         ],

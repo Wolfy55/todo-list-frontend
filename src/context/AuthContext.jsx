@@ -46,16 +46,22 @@ function openSession(session) {
     return session.user
 }
 
-    async function login(email, password) {
-        const session = await usuarioService.verificarCredenciais(email, password)
+async function login(email, password) {
+    const session = await usuarioService.verificarCredenciais(email, password)
 
-        if (!session) {
-            return null
-        }
+    console.log('Resposta do login:', {
+        recebeuSessao: Boolean(session),
+        campos: session ? Object.keys(session) : [],
+        temAccessToken: Boolean(session?.access_token),
+        temAccessTokenCamelCase: Boolean(session?.accessToken),
+    })
 
-        return openSession(session)
+    if (!session) {
+        return null
     }
 
+    return openSession(session)
+}
     function logout() {
         setUser(null)
         persistirToken(null)

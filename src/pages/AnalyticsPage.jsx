@@ -1,13 +1,19 @@
-﻿import { CalendarCheck, Flame, Percent, Timer } from "lucide-react";
+﻿
+import { CalendarCheck, Flame, Percent, Timer } from "lucide-react";
 import { Card } from "../components/Card";
 import { PageStateBoundary } from "../components/PageStateBoundary";
 import { PriorityBadge } from "../components/PriorityBadge";
-import { useAnalytics } from "../hooks/useAnalytics";
 import { StatCard } from "../components/StatCard";
+import { useAnalytics } from "../hooks/useAnalytics";
 import styles from "../styles/pages/AnalyticsPage.module.css";
 
 const DAYS_WINDOW = 7;
 const PRIORITY_ORDER = ["urgent", "high", "medium", "low"];
+
+const FORMATTER = new Intl.DateTimeFormat("pt-BR", {
+  weekday: "short",
+  timeZone: "UTC",
+});
 
 function AnalyticsPage() {
   const {
@@ -17,7 +23,13 @@ function AnalyticsPage() {
     reload,
   } = useAnalytics(DAYS_WINDOW);
 
-  const completedByDay = analyticsData?.completedPerDay ?? [];
+  const completedByDay = (
+    analyticsData?.completedPerDay ?? []
+  ).map(({ day, quantity }) => ({
+    day,
+    label: FORMATTER.format(new Date(`${day}T12:00:00Z`)),
+    quantity,
+  }));
 
   const maxByDay = Math.max(
     1,
@@ -26,8 +38,7 @@ function AnalyticsPage() {
 
   const pendingByPriority = PRIORITY_ORDER.map((priority) => ({
     priority,
-    quantity:
-      analyticsData?.pendingPerPriority?.[priority] ?? 0,
+    quantity: analyticsData?.pendingPerPriority?.[priority] ?? 0,
   }));
 
   const maxByPriority = Math.max(
@@ -35,11 +46,8 @@ function AnalyticsPage() {
     ...pendingByPriority.map((item) => item.quantity)
   );
 
-  const averageCompletionTime =
-    analyticsData?.averageCompletionDays;
-
-  const onTimePercentage =
-    analyticsData?.onTimePercentage;
+  const averageCompletionTime = analyticsData?.averageCompletionDays;
+  const onTimePercentage = analyticsData?.onTimePercentage;
 
   return (
     <div className={styles.wrapper}>
@@ -117,10 +125,7 @@ function AnalyticsPage() {
                 />
 
                 <span className={styles.colunaLabel}>
-                  {new Intl.DateTimeFormat("pt-BR", {
-                    weekday: "short",
-                    timeZone: "UTC",
-                  }).format(new Date(`${day.day}T12:00:00Z`))}
+                  {day.label}
                 </span>
               </div>
             ))}

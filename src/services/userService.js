@@ -30,10 +30,29 @@ async function buscarContaAtual() {
     return requisicao('/users/me')
 }
 
+async function requestReset(email) {
+    return requisicao('/users/esqueci-senha', {
+        metodo: 'POST',
+        corpo: { email }
+    })
+}
+
+async function resetPassword(token, newPassword) {
+    return requisicao('/users/redefinir-senha', {
+        metodo: 'POST',
+        corpo: {
+            token,
+            new_password: newPassword
+        }
+    })
+}
+
 const usuarioService = {
     verificarCredenciais,
     criar,
     buscarContaAtual,
+    requestReset,
+    resetPassword
 }
 
 export { usuarioService }
