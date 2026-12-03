@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { registrarAoSessaoInvalida } from '../services/httpClient'
 import { usuarioService } from '../services/userService'
-import { lerToken, persistirToken } from './authStorage'
+import { lerToken, persistirToken } from './AuthStorage'
 import { AuthContext } from './authContext'
 
 function AuthProvider({ children }) {

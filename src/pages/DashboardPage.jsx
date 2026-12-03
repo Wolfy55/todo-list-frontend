@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertTriangle,
   Calendar,
   CheckCircle2,
@@ -14,9 +14,9 @@ import { PageStateBoundary } from '../components/PageStateBoundary';
 import { PriorityBadge } from '../components/PriorityBadge';
 import { StatCard } from '../components/StatCard';
 import { useAuth } from '../context/useAuth';
-import { useTasks } from '../hooks/useTasks';
-import { useSummary } from '../hooks/useSummary';
-import { isLate, formatTerm } from '../utils/task';
+import { useTasks } from '../Hooks/useTasks';
+import { useSummary } from '../Hooks/useSummary';
+import { isLate, formatTerm } from '../Utils/task';
 
 import styles from '../styles/pages/DashboardPage.module.css';
 

@@ -1,10 +1,10 @@
-﻿
+
 import { CalendarCheck, Flame, Percent, Timer } from "lucide-react";
 import { Card } from "../components/Card";
 import { PageStateBoundary } from "../components/PageStateBoundary";
 import { PriorityBadge } from "../components/PriorityBadge";
 import { StatCard } from "../components/StatCard";
-import { useAnalytics } from "../hooks/useAnalytics";
+import { useAnalytics } from "../Hooks/useAnalytics";
 import styles from "../styles/pages/AnalyticsPage.module.css";
 
 const DAYS_WINDOW = 7;
